@@ -284,6 +284,21 @@ class TestDoğrudanEİrsaliye(EIrsaliyeCase):
         with self.assertRaisesRegex(frappe.ValidationError, "zaten gönderimde"):
             direct.send_delivery_note(dn.name)
 
+    def test_invoice_names_the_despatch_and_waits_until_it_is_sent(self):
+        dn = self._delivery_note(transporter=self.transporter.name)
+        with patch("frappe.enqueue"):
+            record = direct.send_delivery_note(dn.name)
+        si = self._efatura()
+        si.items[0].db_set("delivery_note", dn.name)
+        failed = self._process(self._queue(si), MerkezStub())
+        self.assertEqual(failed.status, "Hata")
+        self.assertIn(dn.name, failed.error)
+        despatch = self._process(record, MerkezStub())
+        self.assertEqual(despatch.status, "Gönderildi", despatch.error)
+        sent = self._process(self._queue(si), MerkezStub())
+        self.assertEqual(sent.status, "Gönderildi", sent.error)
+        self.assertIn(f"<cbc:ID>{despatch.invoice_number}</cbc:ID>".encode(), direct.signed_xml(sent))
+
 
 class EArşivCase(DirectCase):
     """Shared by the e-Arşiv test classes; see EIrsaliyeCase."""

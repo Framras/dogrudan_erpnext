@@ -8,6 +8,8 @@ required_apps = ["erpnext", "trebelge"]
 
 # trebelge asks before any integrator sends: these documents go directly, never by two routes.
 trebelge_sends_directly = ["dogrudan_erpnext.direct.sends_directly"]
+# An invoice waits for the e-İrsaliye of its Delivery Notes (trebelge.outgoing.sales_invoice).
+trebelge_despatch_records = ["TR GIB Dogrudan Gonderim"]
 
 after_install = "dogrudan_erpnext.install.add_fields"
 after_migrate = ["dogrudan_erpnext.install.add_fields"]
