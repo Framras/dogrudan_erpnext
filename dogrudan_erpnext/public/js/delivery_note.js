@@ -6,6 +6,10 @@ frappe.ui.form.on("Delivery Note", {
 		if (frm.doc.docstatus !== 1 || frm.doc.is_return) {
 			return;
 		}
+		// Closed to e-document sending (trebelge.closed): the server refuses it, so no button.
+		if (frm.doc.ebelge_closed) {
+			return;
+		}
 		frappe.db
 			.get_value("TR GIB eBelge Company Settings", { company: frm.doc.company }, "direct_eirsaliye")
 			.then(({ message }) => {
