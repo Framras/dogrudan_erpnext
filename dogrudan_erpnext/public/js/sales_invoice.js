@@ -6,6 +6,11 @@ frappe.ui.form.on("Sales Invoice", {
 		if (frm.doc.docstatus !== 1) {
 			return;
 		}
+		// Closed to e-document sending (trebelge.closed; opening invoices always are, their returns
+		// not): the server refuses it, so no button.
+		if (frm.doc.ebelge_closed || (frm.doc.is_opening === "Yes" && !frm.doc.is_return)) {
+			return;
+		}
 		frappe.db
 			.get_value("TR GIB eBelge Company Settings", { company: frm.doc.company }, ["direct_efatura", "direct_earsiv"])
 			.then(({ message }) => {
