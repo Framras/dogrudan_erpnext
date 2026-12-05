@@ -20,6 +20,8 @@ doctype_js = {
 }
 
 doc_events = {
+    # "e-Belge Durumu" on the ERPNext document follows its newest sending record (trebelge.ebelge_status).
+    "TR GIB Dogrudan Gonderim": {"on_change": "trebelge.ebelge_status.follow"},
     "TR GIB eBelge Company Settings": {"validate": "dogrudan_erpnext.direct.validate_direct"},
     # A cancelled e-Arşiv invoice goes into the e-Arşiv report.
     "Sales Invoice": {"on_cancel": "dogrudan_erpnext.earsiv_report.note_cancellation"},
