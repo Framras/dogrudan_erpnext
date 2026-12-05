@@ -20,6 +20,8 @@ doğrudan gönderilir ve alınır; İrsaliye Yanıtı her iki yönde çalışır
   gönderilirken numarasını (GİB Portal'daki kuralla, seriden) ve ETTN'sini alır; numara Fatura No
   alanına yazılır. Fatura arka planda GİB XSD ve şematronla denetlenir, mali mühürle imzalanır,
   zarfa konur ve GİB'e iletilir. İmzalı XML ve PDF e-Belge Arşivi'nde kilitli saklanır.
+  e-Belge gönderimine kapalı belgede (**e-Belge Gönderimine Kapalı** işaretli ya da açılış faturası)
+  düğme çıkmaz; gönderilmek istenirse numara verilmeden reddedilir.
 - **Takip:** **TR GIB Dogrudan Gonderim** listesi; her faturanın durumu ve GİB durum kodu. Durum
   10 dakikada bir GİB'den sorulur: **1300** → Tamamlandı; GİB hata kodu (11xx, 1215, 1230) →
   Hata. Hatalı fatura düğmeyle **aynı numara ve ETTN** ile yeni bir zarfta yeniden gönderilir.

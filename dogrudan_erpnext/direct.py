@@ -141,6 +141,10 @@ def _may_queue(source, document_type: str) -> None:
     source.check_permission("submit")
     if source.docstatus != 1:
         frappe.throw(_("Yalnız onaylanmış belgeler gönderilebilir."), title=_("Doğrudan Entegrasyon"))
+    # Before a number is given and a record made: a closed document (trebelge.closed) is never sent.
+    from trebelge.closed import refuse_closed
+
+    refuse_closed(source)
     if not sends_directly(source.company, document_type, source.doctype):
         frappe.throw(
             _("{0} {1} belgelerini Doğrudan Entegrasyonla göndermiyor.").format(source.company, document_type),
