@@ -55,7 +55,6 @@ VERSION = "1.0"
 DIRECTORY = GIB_DIR / "earsiv"
 WS = "http://earsiv.vedop3.ggm.gov.org/"
 # GİB gives the live address with its permission to go live (Kılavuz §12–13).
-SERVICE = {"Test": "https://test.efatura.gov.tr/earsiv/services/EArsivWsPort"}
 TIMEOUT = 120
 ALREADY_SENT = 4  # sendDocumentFile 004: Paket daha önceden gönderilmiş
 COMPLETED = 30
@@ -420,9 +419,9 @@ def _call(company: str, environment: str, action: str, request) -> etree._Elemen
     from trebelge import signing
     from dogrudan_erpnext import wsse
 
-    url = SERVICE.get(environment)
-    if not url:
-        frappe.throw(_("GİB'in {0} e-Arşiv servis adresi tanımlı değil.").format(environment), title=_("e-Arşiv raporu"))
+    from dogrudan_erpnext.dogrudan_erpnext.doctype.dogrudan_settings.dogrudan_settings import service_url
+
+    url = service_url(environment, "earsiv")
     with signing.server_signer(company) as signer:
         data = wsse.envelope(request, signer)
     response = requests.post(

@@ -64,14 +64,17 @@ ALIASES = {
 # GİB's virtual receiver of e-İrsaliye to customers outside the e-İrsaliye system.
 VIRTUAL_RECEIVER = ("urn:mail:irsaliyepk@gib.gov.tr", "3900892152")
 PLACEHOLDER_TAX_IDS = ("11111111111", "2222222222", "5555555555")
-MERKEZ = {
-    "Test": "https://merkeztest.efatura.gov.tr/EFaturaMerkez/services/EFatura",
-    "Canlı": "https://merkez.efatura.gov.tr/EFaturaMerkez/services/EFatura",
-}
 SOAP = "http://www.w3.org/2003/05/soap-envelope"
 EF = "http://gib.gov.tr/vedop3/eFatura"
 TIMEOUT = 120
 SAVEPOINT = "dogrudan_send"
+
+
+def merkez_url(environment: str) -> str:
+    """GİB's Merkez service address for the environment, from Doğrudan Ayarları."""
+    from dogrudan_erpnext.dogrudan_erpnext.doctype.dogrudan_settings.dogrudan_settings import service_url
+
+    return service_url(environment, "merkez")
 FAULT_ALREADY_RECEIVED = 2001  # ZARF ID SISTEMDE MEVCUT
 FAULT_SYSTEM_ERROR = 2005  # SISTEM HATASI: GİB may hold the zarf all the same
 
@@ -242,7 +245,7 @@ def _send(doc) -> None:
         if not frappe.in_test:
             frappe.db.commit()
         frappe.db.savepoint(SAVEPOINT)
-    send_document(MERKEZ[settings.direct_environment], file_name, data, md5)
+    send_document(merkez_url(settings.direct_environment), file_name, data, md5)
     doc.update(
         {
             "status": "Gönderildi",
@@ -414,7 +417,7 @@ def refresh(record: str) -> str:
     from dogrudan_erpnext import zarf
 
     doc = frappe.get_doc(RECORD, record)
-    xml = application_response(MERKEZ[doc.environment], doc.envelope_id)
+    xml = application_response(merkez_url(doc.environment), doc.envelope_id)
     lines = [line for line in zarf.responses(zarf.read(xml)) if line.envelope_id.lower() == doc.envelope_id.lower()]
     if lines:
         last = lines[-1]
