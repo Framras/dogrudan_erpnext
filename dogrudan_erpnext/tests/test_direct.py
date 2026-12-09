@@ -141,7 +141,7 @@ class TestDoğrudanEntegrasyon(DirectCase):
         record = self._process(record.name, merkez)
         self.assertEqual((record.status, record.environment, record.receiver_alias), ("Gönderildi", "Test", MAILBOX))
         [(url, file_name, content, headers)] = merkez.sent
-        self.assertEqual((url, file_name), (direct.MERKEZ["Test"], f"{record.envelope_id}.zip"))
+        self.assertEqual((url, file_name), (direct.merkez_url("Test"), f"{record.envelope_id}.zip"))
         self.assertIn('action="sendDocument"', headers["Content-Type"])
         with zipfile.ZipFile(io.BytesIO(content)) as package:
             sent = zarf.read(package.read(f"{record.envelope_id}.xml"))

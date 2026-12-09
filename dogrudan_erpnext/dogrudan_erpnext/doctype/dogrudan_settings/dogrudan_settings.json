@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "creation": "2026-12-09 22:30:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "issingle": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 22:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Dogrudan ERPNext",
+ "name": "Dogrudan Settings",
+ "owner": "Administrator",
+ "description": "GİB'in Doğrudan Entegrasyon servis adresleri, ortam başına (bütün şirketler için). Alanlar GİB'in yayımladığı adreslerle dolu gelir ve değiştirilebilir; uygulama yalnız alanlardaki adresi kullanır. Şirketin ortamı ve seçenekleri TR GIB eBelge Company Settings'tedir.",
+ "field_order": [
+  "test_section",
+  "test_merkez_url",
+  "test_earsiv_url",
+  "production_section",
+  "production_merkez_url",
+  "production_earsiv_url"
+ ],
+ "fields": [
+  {
+   "fieldname": "test_section",
+   "fieldtype": "Section Break",
+   "label": "Test"
+  },
+  {
+   "fieldname": "test_merkez_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "e-Fatura / e-İrsaliye Merkez Servisi",
+   "default": "https://merkeztest.efatura.gov.tr/EFaturaMerkez/services/EFatura",
+   "description": "Zarfların gönderildiği ve sistem yanıtlarının sorulduğu GİB servisi (EFatura.wsdl)."
+  },
+  {
+   "fieldname": "test_earsiv_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "e-Arşiv Rapor Servisi",
+   "default": "https://test.efatura.gov.tr/earsiv/services/EArsivWsPort"
+  },
+  {
+   "fieldname": "production_section",
+   "fieldtype": "Section Break",
+   "label": "Canlı"
+  },
+  {
+   "fieldname": "production_merkez_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "e-Fatura / e-İrsaliye Merkez Servisi",
+   "default": "https://merkez.efatura.gov.tr/EFaturaMerkez/services/EFatura"
+  },
+  {
+   "fieldname": "production_earsiv_url",
+   "fieldtype": "Data",
+   "options": "URL",
+   "label": "e-Arşiv Rapor Servisi",
+   "description": "GİB canlı adresini Doğrudan Entegrasyon izninden sonra bildirir; o zamana kadar boştur ve canlı e-Arşiv raporu gönderilmez."
+  }
+ ],
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
