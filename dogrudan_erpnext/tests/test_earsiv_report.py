@@ -424,7 +424,9 @@ class TestEArşivRaporuGönderimi(ReportCase):
         self.assertEqual((report.status, report.environment), ("Gönderildi", "Test"), report.error)
         self.assertTrue(report.sent_at)
         [(url, headers, data)] = service.requests
-        self.assertEqual(url, earsiv_report.SERVICE["Test"])
+        from dogrudan_erpnext.dogrudan_erpnext.doctype.dogrudan_settings.dogrudan_settings import service_url
+
+        self.assertEqual(url, service_url("Test", "earsiv"))
         self.assertIn('action="urn:SendDocumentFile"', headers["Content-Type"])
         request = self._verified(data)
         self.assertEqual(request.findtext("Attachment/fileName"), f"{report.report_id}.zip")
