@@ -9,7 +9,7 @@ from dogrudan_erpnext import direct
 
 
 def source(**values):
-    doc = MagicMock(docstatus=1, company="FİA", doctype="Sales Invoice", is_return=0)
+    doc = MagicMock(docstatus=1, company="ABC Ltd.", doctype="Sales Invoice", is_return=0)
     doc.name = "SI-1"
     data = {"ebelge_closed": 0, "is_opening": "No", "is_return": 0, **values}
     doc.get.side_effect = lambda key, default=None: data.get(key, default)
